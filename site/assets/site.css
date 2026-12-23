@@ -308,6 +308,54 @@ a {
   font-size: 0.9rem;
 }
 
+.studio {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: clamp(80px, 10vw, 128px) 24px clamp(16px, 2.2vw, 24px);
+}
+
+.studio-name {
+  position: relative;
+  color: var(--ink);
+}
+
+.studio-name svg {
+  display: block;
+}
+
+.studio-name::before {
+  content: "";
+  position: absolute;
+  inset: -12px -12px -4px;
+}
+
+.studio p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.studio p a {
+  position: relative;
+  color: inherit;
+  text-decoration: none;
+}
+
+.studio p a::before {
+  content: "";
+  position: absolute;
+  inset: -4px -5px -14px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .studio p a:hover {
+    color: var(--ink);
+  }
+}
+
 @media (max-width: 880px) {
   .shell {
     display: block;
