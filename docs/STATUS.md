@@ -5,6 +5,9 @@ Current WalkLang version: `v6.4.1`.
 Documentation update on 2026-11-26: the site and VS Code extension metadata
 use [walklang.wlkr.si](https://walklang.wlkr.si/). The compiler version is unchanged.
 
+Documentation site update on 2026-12-23: every page ends with the shared WLKR.SI
+footer, below the fold. The compiler version is unchanged.
+
 Runtime correctness verification on 2026-10-15 (WLK-253): POSIX process helpers
 retry child waits interrupted with `EINTR`, preserving the actual exit status
 and captured output. Other wait failures and Windows behavior are unchanged.

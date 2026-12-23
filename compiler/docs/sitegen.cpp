@@ -445,6 +445,7 @@ std::string layout(const std::string& current, const std::string& title, const s
     out << "<title>" << html_escape(title) << " - WalkLang</title>\n";
     out << "<link rel=\"icon\" type=\"image/svg+xml\" href=\"" << asset_prefix << "favicon.svg\">\n";
     out << "<link rel=\"stylesheet\" href=\"" << asset_prefix << "assets/site.css\">\n";
+    out << "<script type=\"module\" src=\"" << asset_prefix << "assets/site-footer.js\"></script>\n";
     out << "</head>\n<body>\n";
     out << "<div class=\"shell\">\n";
     out << render_sidebar(current, pages);
@@ -453,8 +454,8 @@ std::string layout(const std::string& current, const std::string& title, const s
         << rel_url(current, "docs/reference/api.html") << "\">Reference</a><a href=\"https://github.com/scwlkr/WalkLang\">GitHub</a></div>\n";
     out << "<div class=\"page\">\n";
     out << body;
-    out << "<footer class=\"footer\">Generated from repository docs and structured WalkLang source comments.</footer>\n";
-    out << "</div>\n</main>\n</div>\n</body>\n</html>\n";
+    out << "</div>\n</main>\n</div>\n";
+    out << "<wlkr-footer github=\"https://github.com/scwlkr/WalkLang\"></wlkr-footer>\n</body>\n</html>\n";
     return out.str();
 }
 
@@ -585,6 +586,7 @@ Result<void> build_site(const std::string& docs_dir, const std::string& public_d
              {"icon_WalkLang.svg", std::filesystem::path(public_dir) / "assets" / "icon.svg"},
              {"icon_WalkLang.svg", std::filesystem::path(public_dir) / "favicon.svg"},
              {std::filesystem::path("site") / "assets" / "site.css", std::filesystem::path(public_dir) / "assets" / "site.css"},
+             {std::filesystem::path("site") / "assets" / "site-footer.js", std::filesystem::path(public_dir) / "assets" / "site-footer.js"},
          }) {
         Result<void> copied = copy_asset(copy.first, copy.second);
         if (!copied.ok()) {

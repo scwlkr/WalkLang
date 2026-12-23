@@ -6,6 +6,7 @@
 <title>WalkLang Status - WalkLang</title>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="stylesheet" href="../assets/site.css">
+<script type="module" src="../assets/site-footer.js"></script>
 </head>
 <body>
 <div class="shell">
@@ -60,6 +61,7 @@
 <h1 id="walklang-status">WalkLang Status</h1>
 <p>Current WalkLang version: <code>v6.4.1</code>.</p>
 <p>Documentation update on 2026-11-26: the site and VS Code extension metadata use <a href="https://walklang.wlkr.si/">walklang.wlkr.si</a>. The compiler version is unchanged.</p>
+<p>Documentation site update on 2026-12-23: every page ends with the shared WLKR.SI footer, below the fold. The compiler version is unchanged.</p>
 <p>Runtime correctness verification on 2026-10-15 (WLK-253): POSIX process helpers retry child waits interrupted with <code>EINTR</code>, preserving the actual exit status and captured output. Other wait failures and Windows behavior are unchanged.</p>
 <p>The deterministic native C regression injects one/repeated interruptions at the real wait seam and fails on the original runtime. It checks output, success/nonzero statuses, child reaping, capture cleanup, and permanent-error handling. Four public native tests cover process.run, process.output, and process.run_shell, including nonzero and signal exits. Both regressions run under UndefinedBehaviorSanitizer through <code>make test</code>.</p>
 <p>WLK-242 was independently reviewed and merged in <a href="https://github.com/scwlkr/WalkLang/pull/13">PR #13</a>. Landed main <code>a00fc88dd78eb04fb41bee20e89974107b738434</code> passed fresh local verification and CI.</p>
@@ -576,9 +578,9 @@ scripts/check-docs-site.sh reported the expected generated STATUS page update pl
 git diff --check -- .gitattributes docs/GITHUB_LINGUIST.md docs/STATUS.md linguist/languages.yml linguist/grammars.yml samples/WalkLang passed</code></pre>
 <p>Next: post-release maintenance should keep the C++/C compiler, C runtime, static docs surface, release artifacts, local install flow, and GitHub language accounting aligned with the v6 systems architecture.</p>
 </article>
-<footer class="footer">Generated from repository docs and structured WalkLang source comments.</footer>
 </div>
 </main>
 </div>
+<wlkr-footer github="https://github.com/scwlkr/WalkLang"></wlkr-footer>
 </body>
 </html>
